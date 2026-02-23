@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erlina R | Full Stack Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+:root{
+  --black:#080d14;
+  --surface:#101828;
+  --rule:#1e2d45;
+  --muted:#3a526e;
+  --text:#a8bdd4;
+  --cream:#e6f1fb;
+  --cyan:#5ecfea;
+  --cyan-dim:rgba(94,207,234,0.08);
+  --serif:'Cormorant Garamond', serif;
+  --mono:'IBM Plex Mono', monospace;
+}
+
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);
+  color:var(--text);
+  font-family:var(--mono);
+  margin:0;
+}
+
+/* Navbar */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.2rem 2.5rem;
+  border-bottom:1px solid var(--rule);
+  background:rgba(8,13,20,0.95);
+  backdrop-filter:blur(10px);
+  z-index:100;
+}
+.nav-logo{
+  font-family:var(--serif);
+  font-size:1.3rem;
+  font-style:italic;
+  color:var(--cyan);
+  text-decoration:none;
+}
+.nav-links{
+  display:flex;
+  gap:1.8rem;
+  list-style:none;
+}
+.nav-links a{
+  color:var(--cream);
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  border-bottom:1px solid transparent;
+  transition:0.3s;
+}
+.nav-links a:hover{
+  color:var(--cyan);
+  border-bottom:1px solid var(--cyan);
+}
+
+/* Hero */
+#hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:0 3rem 6rem;
+  border-bottom:1px solid var(--rule);
+}
+.hero-eyebrow{
+  font-size:12px;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--cyan);
+}
+.hero-name{
+  font-family:var(--serif);
+  font-size:clamp(5rem,12vw,11rem);
+  font-weight:300;
+  color:var(--cream);
+  margin:1.5rem 0;
+}
+.hero-name em{color:var(--cyan);font-style:italic;}
+.hero-sub{
+  font-size:14px;
+  letter-spacing:0.12em;
+  color:var(--cream);
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+.hero-sub::before{
+  content:'';
+  width:40px;
+  height:1px;
+  background:var(--cyan);
+}
+
+/* Section Header */
+.section-header{
+  display:flex;
+  align-items:baseline;
+  gap:1.2rem;
+  margin-bottom:3rem;
+}
+.section-num{
+  font-size:11px;
+  color:var(--cyan);
+  letter-spacing:0.15em;
+}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,5vw,3.2rem);
+  font-weight:300;
+  color:var(--cream);
+}
+.section-rule{
+  flex:1;
+  height:1px;
+  background:var(--rule);
+}
+
+/* Layout */
+.section{
+  padding:6rem 2rem;
+  max-width:1100px;
+  margin:0 auto;
+  border-bottom:1px solid var(--rule);
+}
+
+/* Skills */
+.skill-card{
+  background:rgba(16,24,40,0.85);
+  border:1px solid var(--muted);
+  border-radius:4px;
+  padding:1.2rem;
+  text-align:center;
+  font-size:12px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--cream);
+  transition:0.3s;
+}
+.skill-card:hover{
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+}
+
+/* Projects */
+.project-card{
+  background:rgba(16,24,40,0.85);
+  border:1px solid var(--muted);
+  border-radius:4px;
+  padding:2rem;
+  transition:0.3s;
+}
+.project-card:hover{
+  border:1px solid var(--cyan);
+}
+.project-card h3{
+  font-family:var(--serif);
+  font-size:1.4rem;
+  color:var(--cream);
+  margin-bottom:0.5rem;
+}
+.project-card p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* Timeline */
+.timeline{border-left:1px solid var(--rule);padding-left:1.5rem;}
+.tl-item{margin-bottom:2rem;}
+.tl-period{font-size:11px;color:var(--cyan);}
+.tl-title{font-family:var(--serif);color:var(--cream);font-size:1.2rem;}
+.tl-sub{font-size:12px;color:var(--muted);}
+
+/* Achievements */
+.ach-item{
+  border:1px solid var(--rule);
+  padding:1.5rem;
+  margin-bottom:1rem;
+  transition:0.3s;
+}
+.ach-item:hover{border:1px solid var(--cyan);}
+.ach-text{
+  font-family:var(--serif);
+  font-size:1.2rem;
+  color:var(--cream);
+}
+
+/* Contact */
+.contact-link{
+  display:flex;
+  justify-content:space-between;
+  border:1px solid var(--rule);
+  padding:1rem;
+  text-decoration:none;
+  color:var(--cream);
+  margin-bottom:0.8rem;
+  transition:0.3s;
+}
+.contact-link:hover{
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+}
+
+/* Button */
+.btn-primary{
+  border:1px solid var(--cyan);
+  padding:0.9rem 2.5rem;
+  text-decoration:none;
+  color:var(--cyan);
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  transition:0.3s;
+}
+.btn-primary:hover{
+  background:var(--cyan);
+  color:var(--black);
+}
+
+/* Cursor */
+.cursor{
+  width:7px;height:15px;background:var(--cyan);
+  display:inline-block;margin-left:5px;
+  animation:blink 1s infinite;
+}
+@keyframes blink{50%{opacity:0;}}
+
+footer{
+  padding:2rem;
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">erlina.dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#achievement">Achievement</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <p class="hero-eyebrow">Portfolio — 2026</p>
+  <h1 class="hero-name">Erlina <em>R.</em></h1>
+  <div class="hero-sub">
+    <span id="typing-text"></span><span class="cursor"></span>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="section-header">
+    <span class="section-num">01 —</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-rule"></div>
+  </div>
+  <p style="font-family:var(--serif);font-size:1.3rem;color:var(--cream);">
+    Third-year computer science engineering student passionate about full stack development, AI, and cloud technologies.
+  </p>
+</section>
+
+<section id="skills" class="section">
+  <div class="section-header">
+    <span class="section-num">02 —</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="skill-card">Java</div>
+    <div class="skill-card">Python</div>
+    <div class="skill-card">HTML</div>
+    <div class="skill-card">CSS</div>
+    <div class="skill-card">JavaScript</div>
+    <div class="skill-card">Flask</div>
+    <div class="skill-card">MySQL</div>
+    <div class="skill-card">GitHub</div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="section-header">
+    <span class="section-num">03 —</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="project-card">
+      <h3>Recruitment Platform</h3>
+      <p>Full stack hiring system with applicant tracking.</p>
+    </div>
+    <div class="project-card">
+      <h3>Student Planner</h3>
+      <p>Personalized scheduling and task management app.</p>
+    </div>
+    <div class="project-card">
+      <h3>Contest Platform</h3>
+      <p>Competitive coding system with live judging.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section">
+  <div class="section-header">
+    <span class="section-num">04 —</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-period">2026</div>
+      <div class="tl-title">Intern — Cognizant</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-period">2025</div>
+      <div class="tl-title">Website Maintainer — Coders Forum</div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="section">
+  <div class="section-header">
+    <span class="section-num">05 —</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-title">B.E. Computer Science — Panimalar Engineering College</div>
+    </div>
+  </div>
+</section>
+
+<section id="achievement" class="section">
+  <div class="section-header">
+    <span class="section-num">06 —</span>
+    <h2 class="section-title">Achievements</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="ach-item">
+    <span class="ach-text">CGPA 9.65 — Department Topper</span>
+  </div>
+  <div class="ach-item">
+    <span class="ach-text">Gold Medal — IMO 2018</span>
+  </div>
+</section>
+
+<section id="resume" class="section text-center">
+  <div class="section-header">
+    <span class="section-num">07 —</span>
+    <h2 class="section-title">Resume</h2>
+    <div class="section-rule"></div>
+  </div>
+  <a href="Resume- HEXAWARE.pdf" download class="btn-primary">Download Resume</a>
+</section>
+
+<section id="contact" class="section">
+  <div class="section-header">
+    <span class="section-num">08 —</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-rule"></div>
+  </div>
+  <a href="mailto:erlinar410@gmail.com" class="contact-link">
+    <span>erlinar410@gmail.com</span>
+    <span>Email ↗</span>
+  </a>
+  <a href="https://www.linkedin.com/in/erlinar04/" target="_blank" class="contact-link">
+    <span>linkedin.com/in/erlinar04</span>
+    <span>LinkedIn ↗</span>
+  </a>
+</section>
+
+<footer>
+  <span>© 2026 Erlina R.</span>
+  <span>Chennai · India</span>
+</footer>
+
+<script>
+const text="Full Stack Developer · Backend Engineer · Frontend Specialist · Community Builder";
+const el=document.getElementById("typing-text");
+let i=0;
+function type(){
+  if(i<text.length){
+    el.textContent+=text.charAt(i);
+    i++;
+    setTimeout(type,65);
+  }
+}
+type();
+</script>
+
+</body>
+</html>
